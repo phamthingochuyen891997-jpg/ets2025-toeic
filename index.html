@@ -1,0 +1,119 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lộ trình TOEIC ETS 2025 · Ms. Ngọc Huyền</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#C41F63"><link rel="icon" type="image/png" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ETS 2025">
+<style>
+:root{--bg:#FFF7FA;--card:#fff;--ink:#36141F;--muted:#85596B;--line:#F1CEDB;--accent:#C41F63;--deep:#8E1446;--bad:#B4232C}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 15% 10%,#FFE3EE,transparent 45%),radial-gradient(circle at 90% 95%,#DDEFFA,transparent 45%),var(--bg);color:var(--ink);font:15.5px/1.55 Inter,"Segoe UI",system-ui,sans-serif;padding:18px}
+.box{width:min(430px,100%);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px 24px;box-shadow:0 14px 40px rgba(120,20,60,.12);text-align:center}
+.logo{width:84px;height:84px;border-radius:22px;box-shadow:0 8px 20px rgba(196,31,99,.3)}
+h1{font-size:1.5rem;margin:12px 0 4px;letter-spacing:-.01em}p{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:12px;background:#fff;color:#36141F;cursor:pointer;font-size:16px}
+.gbtn:disabled{opacity:.6}.gbtn svg{width:22px;height:22px}
+.err{color:var(--bad);font-size:.9rem;min-height:1.3em;margin:10px 0 0}
+.who{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:.9rem;margin-bottom:12px;word-break:break-all}
+.alt{display:flex;justify-content:space-between;gap:10px;margin-top:16px;font-size:.88rem}.alt a{color:var(--accent)}
+.save{background:#E9F6EE;color:#1E7A4D;border-radius:12px;padding:8px 12px;font-size:.85rem;margin-top:14px}
+.wait{color:var(--muted)}.ok{width:60px;height:60px;margin:0 auto 6px;border-radius:50%;background:#1E7A4D;color:#fff;display:grid;place-items:center;font-size:32px;font-weight:900}
+</style></head><body>
+<div class="box" id="box"><img class="logo" src="icons/icon-192.png" alt=""><div class="wait" style="margin-top:12px">Đang mở lộ trình…</div></div>
+<script>
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e});
+(function(){
+const SALT="BDSAmdgc1rBtEsQtR9/xUQ==", ITER=150000, CHECK="C26F+a3M93nAkHDc.xxO0bO2VOyhiOfhV6Shuv76l8pRmRw==";
+const CFG={apiKey:"AIzaSyACo9wh9u1VZdBKh3cNVfdO7L3qZ_aOIsI",authDomain:"my-english-workspace-cf8d7.firebaseapp.com",projectId:"my-english-workspace-cf8d7",storageBucket:"my-english-workspace-cf8d7.firebasestorage.app",messagingSenderId:"989721870907",appId:"1:989721870907:web:e25d3c69a8e682d399d21e"};
+const G="https://www.gstatic.com/firebasejs/10.12.2/";
+const ZALO="0779 693 605", RECHECK=20*60*1000;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const esc=s=>String(s||"").replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const st={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
+async function dec(key,pack){const [iv,ct]=pack.split(".");const buf=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(iv)},key,b64(ct));return new TextDecoder().decode(buf)}
+async function derive(pass){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveBits"]);return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},base,256))}
+const imp=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+const LOGO='<img class="logo" src="icons/icon-192.png" alt="">';
+async function open(){const r=await fetch("app.html",{cache:"no-cache"});const html=await r.text();document.open();document.write(html);document.close()}
+const G_ICON='<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg>';
+const box=()=>document.getElementById("box");
+const UA=navigator.userAgent||"";
+const INAPP=/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|musical_ly|Bytedance|TikTok|; wv\)/i.test(UA);
+const APPNAME=/Zalo/i.test(UA)?"Zalo":/Messenger/i.test(UA)?"Messenger":/FBAN|FBAV|FB_IAB|FBIOS/i.test(UA)?"Facebook":/Instagram/i.test(UA)?"Instagram":/musical_ly|Bytedance|TikTok/i.test(UA)?"TikTok":"ứng dụng này";
+const IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+const STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const WEBVIEW=!STANDALONE&&(INAPP||(IOS&&!/Safari\//.test(UA)));
+function inappHTML(force){if(!WEBVIEW&&!force)return "";
+  return `<div style="text-align:left;background:#FFF0D9;border:1px solid #F5D9A8;color:#7a4a00;border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:.9rem;line-height:1.5">
+  <b style="display:block;font-size:.98rem;margin-bottom:4px">⚠️ ${WEBVIEW?"Em đang mở trong "+APPNAME:"Trình duyệt chặn đăng nhập"}</b>Google thường <b>chặn đăng nhập</b> khi mở link trong Zalo/Messenger. Em mở link bằng <b>${IOS?"Safari":"Chrome"}</b> nhé:
+  <ol style="margin:6px 0 8px;padding-left:1.2em"><li>Bấm nút <b>⋯</b> hoặc <b>⋮</b> ở góc trên bên phải</li><li>Chọn <b>“Mở bằng trình duyệt”</b> / <b>“Open in ${IOS?"Safari":"browser"}”</b></li></ol>
+  Không thấy nút đó? Bấm <b>Sao chép link</b> rồi dán vào ${IOS?"Safari":"Chrome"}.
+  ${!IOS?`<a href="intent://${location.host}${location.pathname}${location.hash}#Intent;scheme=https;package=com.android.chrome;end" style="display:block;text-align:center;margin-top:8px;font-weight:700;border-radius:999px;padding:9px;background:#1a73e8;color:#fff;text-decoration:none">🌐 Mở bằng Chrome</a>`:""}
+  <button type="button" id="cpl" style="display:block;width:100%;margin-top:8px;font:inherit;font-weight:700;border:0;border-radius:999px;padding:9px;background:#B86B00;color:#fff;cursor:pointer">📋 Sao chép link</button></div>`}
+function wireCopy(){const c=document.getElementById("cpl");if(!c)return;c.onclick=async()=>{const u=location.href.replace(/[?&]dangxuat=1/,"");
+  try{await navigator.clipboard.writeText(u);c.textContent="✔ Đã sao chép – dán vào trình duyệt nhé"}
+  catch(e){const t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();try{document.execCommand("copy");c.textContent="✔ Đã sao chép – dán vào trình duyệt nhé"}catch(_){c.textContent=u}t.remove()}}}
+function errMsg(e){const c=e&&e.code||"";
+  if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return "Em đã đóng cửa sổ đăng nhập. Bấm lại nhé.";
+  if(c==="ets/load"||c==="auth/network-request-failed"||/fetch|network|Failed to load|import/i.test(String(e&&e.message||e)))return "Mạng đang chập chờn hoặc chặn máy chủ Google. Em tải lại trang; nếu vẫn lỗi thì đổi sang 4G hoặc thử trình duyệt khác.";
+  if(c==="auth/web-storage-unsupported"||c==="auth/operation-not-supported-in-this-environment"||INAPP)return "Trình duyệt này không cho đăng nhập Google. Em mở link bằng Chrome hoặc Safari theo hướng dẫn ở trên nhé.";
+  if(c==="auth/unauthorized-domain")return "Trang chưa được cấp phép đăng nhập Google. Em nhắn cô qua Zalo nhé.";
+  if(c==="auth/too-many-requests")return "Em thử quá nhiều lần. Đợi vài phút rồi thử lại nhé.";
+  return "Chưa đăng nhập được (mã lỗi: "+esc(c||"không rõ")+"). Em tải lại trang thử lại, hoặc chụp màn hình gửi cô qua Zalo.";}
+function loginView(msg,force){
+  box().innerHTML=`${LOGO}<h1>Lộ trình TOEIC ETS 2025</h1><p>10 đề Listening &amp; Reading · audio, giải thích tiếng Việt, Sổ lỗi sai.<br>Đăng nhập bằng <b>đúng Gmail em đã đăng ký</b> với cô.</p>${inappHTML(force)}
+  <button class="gbtn" id="gg">${G_ICON}<span>Đăng nhập bằng Google</span></button><div class="err" id="err">${msg||""}</div>
+  <div class="save">💾 Tiến độ học được <b>tự động lưu</b> theo Gmail – đổi máy vẫn học tiếp được.</div>
+  <div class="alt"><a href="huong-dan.html">📖 Hướng dẫn &amp; cài app</a><a href="https://zalo.me/0779693605" target="_blank" rel="noopener">Zalo cô Huyền</a></div>`;
+  document.getElementById("gg").onclick=()=>signIn();wireCopy();}
+function deniedView(mail,reason){
+  box().innerHTML=`${LOGO}<h1>Chưa vào được lộ trình</h1><div class="who">Em đang đăng nhập: <b>${esc(mail)}</b></div>
+  <p>${reason}</p><p>Nhắn Zalo cho cô (<b>${ZALO}</b>) kèm Gmail ở trên để được kích hoạt. Nếu em đăng ký bằng Gmail khác, bấm nút dưới để đổi tài khoản.</p>
+  <button class="gbtn" id="sw">${G_ICON}<span>Đăng nhập bằng Gmail khác</span></button>
+  <div class="alt"><a href="huong-dan.html">📖 Hướng dẫn</a><a href="https://zalo.me/0779693605" target="_blank" rel="noopener">Zalo cô Huyền</a></div>`;
+  document.getElementById("sw").onclick=async()=>{await fb.signOut(fb.auth);signIn()};}
+let fb=null;
+async function loadFb(){if(fb)return fb;
+  const get=async n=>{let last;for(let k=0;k<3;k++){try{return await import(G+n+(k?"?r="+k:""))}catch(e){last=e;await new Promise(r=>setTimeout(r,800*(k+1)))}}const er=new Error("load");er.code="ets/load";er.cause=last;throw er};
+  const [A,U,F]=await Promise.all([get("firebase-app.js"),get("firebase-auth.js"),get("firebase-firestore.js")]);
+  const app=A.getApps().length?A.getApp():A.initializeApp(CFG);const auth=U.getAuth(app);auth.languageCode="vi";
+  fb={auth,db:F.getFirestore(app),U,F,signOut:U.signOut};return fb;}
+async function signIn(){
+  const err=document.getElementById("err");const b=document.getElementById("gg")||document.getElementById("sw");if(b)b.disabled=true;
+  if(WEBVIEW&&document.getElementById("gg")){loginView("Em mở link bằng "+(IOS?"Safari":"Chrome")+" theo hướng dẫn ở trên rồi đăng nhập nhé.",true);return}
+  try{const {auth,U}=await loadFb();const p=new U.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+    try{await U.signInWithPopup(auth,p)}
+    catch(e){if(e&&e.code==="auth/popup-blocked"){if(b)b.disabled=false;loginView("Trình duyệt chặn cửa sổ đăng nhập. Em bấm lại nút Đăng nhập; nếu vẫn không được, mở link bằng "+(IOS?"Safari":"Chrome")+".",true);return}if(e&&e.code==="auth/operation-not-supported-in-this-environment"){loginView(errMsg(e),true);return}throw e}
+    await check(true);
+  }catch(e){if(b)b.disabled=false;const m=errMsg(e);if(err)err.textContent=m;else loginView(m)}}
+const activeRec=d=>d&&!d.locked&&!(d.until&&d.until.toMillis&&d.until.toMillis()<Date.now());
+async function isTeacher(F,db,u,mail){
+  try{const s=await F.getDoc(F.doc(db,"users",u.uid));if(s.exists()&&s.data().role==="teacher")return true}catch(e){}
+  try{const s=await F.getDoc(F.doc(db,"ets_config","teachers"));const L=s.exists()&&Array.isArray(s.data().emails)?s.data().emails:[];if(L.map(x=>String(x).toLowerCase()).includes(mail))return true}catch(e){}
+  return false}
+async function check(fresh){
+  const {auth,db,F}=await loadFb();const u=auth.currentUser;if(!u){loginView();return}
+  const mail=(u.email||"").toLowerCase();
+  box().innerHTML=LOGO+'<div class="wait" style="margin-top:12px">Đang kiểm tra tài khoản…</div>';
+  const teacher=await isTeacher(F,db,u,mail);let info=null,code=null;
+  if(!teacher){
+    let any=null;
+    for(const col of ["ets_students","t500_students"]){try{const s=await F.getDoc(F.doc(db,col,mail));if(s.exists()){const d=s.data();any=any||d;if(activeRec(d)){info=d;break}}}catch(e){}}
+    if(!info){deniedView(mail,any?(any.locked?"Tài khoản của em đang tạm khóa.":"Tài khoản của em đã hết hạn sử dụng."):"Gmail này chưa có trong danh sách học viên ETS 2025.");return}
+  }
+  try{const s=await F.getDoc(F.doc(db,"ets_secret","key"));code=s.exists()?s.data().code:null}catch(e){code=null}
+  if(!code){deniedView(mail,teacher?"Chưa cài mã giải mã. Cô mở trang quản lý học viên → Cài đặt khóa học → dán mã.":"Lộ trình chưa được mở. Em thử lại sau ít phút.");return}
+  const raw=await derive(code);const key=await imp(raw);
+  if(await dec(key,CHECK).catch(()=>"")!=="ets-ok"){deniedView(mail,"Tài liệu đang được cô cập nhật. Em thử lại sau ít phút.");return}
+  const name=(info&&info.name)||u.displayName||mail;
+  st.set("etsg",JSON.stringify({k:btoa(String.fromCharCode(...raw)),n:name,e:mail,t:teacher?1:0,ts:Date.now()}));
+  if(fresh){box().innerHTML=`${LOGO}<div class="ok" style="margin-top:14px">✓</div><h1>Đăng nhập thành công</h1><div class="who">${esc(mail)}</div><p>Đang vào lộ trình của em…</p>`;await new Promise(r=>setTimeout(r,1100))}
+  await open();}
+(async()=>{
+  if(/[?&]dangxuat=1/.test(location.search)){st.del("etsg");try{const {auth,signOut}=await loadFb();await signOut(auth)}catch(e){}history.replaceState(null,"",location.pathname);loginView("Em đã đăng xuất.");return}
+  try{const c=JSON.parse(st.get("etsg")||"null");
+    if(c&&Date.now()-c.ts<RECHECK){const key=await imp(b64(c.k));if(await dec(key,CHECK)==="ets-ok"){await open();return}}}catch(e){}
+  st.del("etsg");
+  try{const {auth}=await loadFb();await auth.authStateReady();if(auth.currentUser)await check(false);else loginView()}
+  catch(e){loginView(errMsg(e)+' <a href="" onclick="location.reload();return false" style="font-weight:700">↻ Tải lại trang</a>')}
+})();
+})();
+</script></body></html>
