@@ -16,51 +16,8 @@
 Repo → **Settings** → **Pages** → Source: **Deploy from a branch** → Branch: **main** / **(root)** → **Save**. Sau 1–2 phút link là
 `https://phamthingochuyen891997-jpg.github.io/ets2025-toeic/`
 
-### 2. Thêm Rules trên Firebase
-Firebase Console → dự án **my-english-workspace-cf8d7** → Firestore Database → **Rules**.
-Dán đoạn dưới vào **bên trong** khối `match /databases/{database}/documents { ... }` (cạnh phần của lớp 500+ và Lấp Gốc), rồi bấm **Publish**.
-
-```
-    // ===== TOEIC ETS 2025 =====
-    function etsMail() { return request.auth.token.email.lower(); }
-    function etsTeacher() {
-      return request.auth != null && (
-        (exists(/databases/$(database)/documents/users/$(request.auth.uid))
-          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher')
-        || (exists(/databases/$(database)/documents/ets_config/teachers)
-          && etsMail() in get(/databases/$(database)/documents/ets_config/teachers).data.emails));
-    }
-    function etsActiveIn(c) {
-      let p = /databases/$(database)/documents/$(c)/$(request.auth.token.email.lower());
-      return exists(p) && get(p).data.get('locked', false) != true
-        && (get(p).data.get('until', null) == null || get(p).data.until > request.time);
-    }
-    function etsActive() {
-      return request.auth != null && (etsActiveIn('ets_students') || etsActiveIn('t500_students'));
-    }
-    match /ets_students/{email} {
-      allow read: if etsTeacher() || (request.auth != null && etsMail() == email);
-      allow write: if etsTeacher();
-    }
-    match /ets_secret/{doc} {
-      allow read: if etsTeacher() || etsActive();
-      allow write: if etsTeacher();
-    }
-    match /ets_config/{doc} {
-      allow read: if request.auth != null;
-      allow write: if etsTeacher();
-    }
-    match /ets_progress/{email} {
-      allow read: if etsTeacher() || (request.auth != null && etsMail() == email);
-      allow create, update: if request.auth != null && etsMail() == email && (etsActive() || etsTeacher());
-      allow delete: if etsTeacher();
-    }
-    match /ets_results/{email} {
-      allow read: if etsTeacher() || (request.auth != null && etsMail() == email);
-      allow create, update: if request.auth != null && etsMail() == email && (etsActive() || etsTeacher());
-      allow delete: if etsTeacher();
-    }
-```
+### 2. Rules trên Firebase
+Đã thêm (03/12/2026) vào Firestore Rules của dự án **my-english-workspace-cf8d7**, mục `// ===== TOEIC ETS 2025 (lo trinh 10 de) =====`: các bảng `ets_students`, `ets_secret`, `ets_config`, `ets_progress`, `ets_results`. Học viên đang học lớp TOEIC Online 500+ (`t500Active()`) cũng được vào. Gmail giáo viên khai báo ở `ets_config/teachers` (trang quản lý) được xem tiến trình cả lớp.
 
 ### 3. Cài mã giải mã và Gmail giáo viên
 Mở `quan-ly.html` → đăng nhập tài khoản giáo viên → mục **Cài đặt khóa học**:
