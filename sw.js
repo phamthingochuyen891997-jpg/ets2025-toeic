@@ -1,5 +1,5 @@
 // TOEIC ETS 2025 – service worker: mở nhanh, luôn lấy bản mới khi có mạng, mất mạng thì dùng bản đã lưu
-const V = 'ets2025-v9';
+const V = 'ets2025-v10';
 const CORE = ['./', './app.html', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).catch(() => {})); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
