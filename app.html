@@ -407,7 +407,16 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .arrow{width:62px;height:62px;border-radius:50%;border:0;background:var(--dk);color:#fff;font-size:24px;box-shadow:0 0 0 6px rgba(255,255,255,.35);transition:transform .15s}
 .arrow:hover{transform:translateX(3px)}
 .hgo span{background:rgba(255,255,255,.75);padding:6px 14px;border-radius:999px;font-size:14px}
-.hill{position:absolute;right:14px;top:30px;width:clamp(150px,20vw,220px);height:auto}
+.hill{display:none}
+.jr{display:flex;align-items:center;gap:16px;margin:18px 0 14px;position:relative;z-index:1}
+.ring{width:104px;height:104px;flex:none;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:800;color:#fff;line-height:1}.ring b small{display:block;font-size:11px;font-weight:700;opacity:.9;margin-top:2px}
+.jtx b{display:block;font-size:clamp(20px,2.6vw,26px);color:#fff;line-height:1.2}.jtx span{display:block;color:#f4f3ff;font-size:14px;font-weight:600;margin-top:4px}
+.nx{background:var(--card);color:var(--ink);border-radius:22px;padding:16px 18px;margin-top:auto;position:relative;z-index:1;box-shadow:0 8px 22px rgba(36,35,42,.12)}
+.nxl{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--or2)}.nxt{display:block;font-size:20px;line-height:1.25;margin-top:2px}.nxs{display:block;font-size:14px;color:var(--mut);margin-top:2px}.nxs .late{color:#c0392b;font-weight:700}
+.wk{display:flex;gap:6px;margin:12px 0 4px;flex-wrap:wrap}.wk button{border:2px solid var(--line);background:var(--card);color:var(--mut);border-radius:12px;min-width:40px;height:40px;font-weight:800;font-size:13px;cursor:pointer;padding:0 6px}
+.wk button.h{border-color:var(--or);background:var(--orl);color:var(--ink)}.wk button.d{border-color:var(--dk);background:var(--dk);color:#fff}.wk button.n{outline:3px solid var(--lav);outline-offset:1px}
+.nx .hgo{padding-top:10px}.nx .hgo span{background:var(--lavl);color:var(--ink)}
 .progress{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 28px rgba(60,40,20,.06)}
 .pgh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pgh h2{font-size:26px}
 .pgh .dot{width:44px;height:44px;border-radius:50%;background:var(--dk);display:grid;place-items:center}
@@ -652,12 +661,10 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bi
 
 <main id="home" class="band"><div class="wrap hero">
   <div class="hgrid">
-    <section class="hc welcome">
-      <div class="hi"><span class="ava" id="hAva" aria-hidden="true">🎧</span><div><b id="hName">Xin chào!</b><small id="hProg">⚡ Tiến độ: 0%</small></div></div>
-      <h1>Lộ trình TOEIC<br>ETS 2025</h1>
-      <p class="hsub">10 đề · Listening Part 1–4 và Reading Part 5–7 · giải thích tiếng Việt, bản dịch, từ vựng có phát âm</p>
-      <div class="hgo"><button class="arrow" id="hGo" aria-label="Vào đề của tuần này">→</button><span id="hGoL">Bắt đầu Test 1</span></div>
-      <svg class="hill" viewBox="0 0 220 200" aria-hidden="true"><path d="M44 118a66 66 0 0 1 132 0" fill="none" stroke="#24232a" stroke-width="13" stroke-linecap="round"/><path d="M44 118a66 66 0 0 1 132 0" fill="none" stroke="#f2a065" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14"/><rect x="24" y="106" width="40" height="66" rx="20" fill="#f2a065" stroke="#24232a" stroke-width="5"/><rect x="156" y="106" width="40" height="66" rx="20" fill="#f2a065" stroke="#24232a" stroke-width="5"/><rect x="36" y="120" width="16" height="38" rx="8" fill="#fde6d3"/><rect x="168" y="120" width="16" height="38" rx="8" fill="#fde6d3"/><path d="M88 150h6m8-14v28m8-40v52m8-38v24m8-14v4" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M186 30l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#ffd166" stroke="#24232a" stroke-width="3" stroke-linejoin="round"/><path d="M30 46l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/></svg>
+    <section class="hc welcome" aria-label="Hành trình của em">
+      <div class="hi"><span class="ava" id="hAva" aria-hidden="true">🎧</span><div><b id="hName">Xin chào!</b><small id="hProg">Lộ trình TOEIC ETS 2025</small></div></div>
+      <div class="jr"><div class="ring" id="hRing" role="img" aria-label="Tiến độ 0%"></div><div class="jtx"><b id="hLvl">Sẵn sàng xuất phát</b><span id="hDone">0/70 Part · 0 câu đã luyện</span></div></div>
+      <div class="nx" id="hNext"><span class="nxl">BƯỚC TIẾP THEO</span><b class="nxt" id="hNxT">Test 1 · Part 1</b><span class="nxs" id="hNxS"></span><div class="wk" id="hWk" aria-label="Các Part của đề tuần này"></div><div class="hgo"><button class="arrow" id="hGo" aria-label="Học tiếp">→</button><span id="hGoL">Học tiếp</span></div></div>
     </section>
     <section class="hc progress" aria-labelledby="pgT">
       <div class="pgh"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 18V11M12 18V6M18 18v-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><h2 id="pgT">Tiến độ</h2><div class="seg" role="group" aria-label="Xem theo"><button data-pg="t" aria-pressed="true">Theo đề</button><button data-pg="p" aria-pressed="false">Theo Part</button></div></div>
@@ -731,9 +738,30 @@ function sceneSVG(){const W=1200,H=560;
 function waveDeco(c1,c2){const sv=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'><path d='M0,38 C60,18 110,40 160,26 C210,12 250,30 300,20 L300,60 L0,60Z' fill='${c1}' opacity='.55'/><path d='M0,48 C70,34 120,54 180,40 C230,30 260,44 300,36 L300,60 L0,60Z' fill='${c2}' opacity='.75'/></svg>`;return `url("data:image/svg+xml,${encodeURIComponent(sv)}")`}
 function testPct(t){let d=0;const ps=partsOf(t);ps.forEach(p=>{d+=partStats(t,p).done*QW(p)});return Math.round(d/(ps.length>4?200:100)*100)}
 let PGM='t';
+const PDESC={p1:'Mô tả tranh',p2:'Hỏi – đáp',p3:'Hội thoại',p4:'Bài nói',p5:'Điền câu',p6:'Điền đoạn văn',p7:'Đọc hiểu'};
+let NEXT=null;
+function nextStep(ct){const fin=(t,p)=>{const x=partStats(t,p);return x.done>=x.n};
+  for(let t=ct;t<=10;t++){const p=partsOf(t).find(p=>!fin(t,p));if(p)return{t,p,k:'prac'}}
+  for(let t=1;t<ct;t++){const p=partsOf(t).find(p=>!fin(t,p));if(p)return{t,p,k:'prac'}}
+  for(let t=1;t<=10;t++){const p=partsOf(t).find(p=>partStats(t,p).best==null);if(p)return{t,p,k:'exam'}}
+  return null}
+function renderJourney(pc,q,ct){
+  let pd=0,pn=0;for(let t=1;t<=10;t++)partsOf(t).forEach(p=>{pn++;const x=partStats(t,p);if(x.done>=x.n)pd++});
+  const C=2*Math.PI*44;$('hRing').setAttribute('aria-label',`Đã học ${pc}% lộ trình`);
+  $('hRing').innerHTML=`<svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="12"/><circle cx="52" cy="52" r="44" fill="none" stroke="#24232a" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*pc/100).toFixed(1)} ${C.toFixed(1)}"/></svg><b><span>${pc}%<small>lộ trình</small></span></b>`;
+  $('hLvl').textContent=pc>=100?'Hoàn thành lộ trình 🎉':pc>=75?'Sắp về đích rồi!':pc>=50?'Đã qua nửa chặng':pc>=25?'Đang tăng tốc':pc>0?'Đã khởi động':'Sẵn sàng xuất phát';
+  $('hDone').textContent=`${pd}/${pn} Part đã xong · ${q} câu đã luyện`;
+  const N=NEXT=nextStep(ct);const day=864e5;
+  if(!N){$('hNxT').textContent='Em đã làm xong cả 10 đề!';$('hNxS').textContent='Ôn lại Sổ lỗi sai để chắc điểm hơn nhé.';$('hGoL').textContent='Mở Sổ lỗi sai';$('hWk').innerHTML='';return}
+  const x=partStats(N.t,N.p),left=Math.ceil((dl(N.t).getTime()+day-Date.now())/day);
+  $('hNxT').textContent=`Test ${N.t} · ${PN[N.p]} – ${PDESC[N.p]}`;
+  $('hNxS').innerHTML=(N.k==='exam'?'Đã luyện xong – làm bài thi thật để biết điểm':`Đã làm ${x.done}/${x.n}`)+' · '+(left<0?`<span class="late">quá hạn ${-left} ngày</span>`:left===0?'<span class="late">hạn hôm nay</span>':`còn ${left} ngày (hạn ${fdate(dl(N.t))})`);
+  $('hGoL').textContent=N.k==='exam'?'Làm bài thi thật':x.done?'Học tiếp':'Bắt đầu';
+  $('hWk').innerHTML=partsOf(N.t).map(p=>{const y=partStats(N.t,p);const c=y.done>=y.n?'d':y.done||y.best!=null?'h':'';return `<button class="${c} ${p===N.p?'n':''}" data-go="#t${pad(N.t)}-${p}" aria-label="${PN[p]}: ${y.done>=y.n?'đã xong':y.done?'đang làm '+y.done+'/'+y.n:'chưa làm'}">${y.done>=y.n?'✓':'P'+p[1]}</button>`}).join('')}
+function goNext(){const N=NEXT;if(!N){location.hash='solo';return}location.hash=`t${pad(N.t)}-${N.p}${N.k==='exam'?'-exam':''}`}
 function renderHero(){const ct=curT();let q=0;for(let t=1;t<=10;t++)q+=testPct(t);const pc=Math.round(q/10);
   const p=S.profile;$('hName').textContent=p?`Xin chào, ${p.name}!`:'Xin chào!';$('hAva').textContent=p?p.name.trim().split(/\s+/).pop().charAt(0).toUpperCase():'🎧';
-  $('hProg').textContent=`⚡ Tiến độ: ${pc}%`;let qd=0;for(let t=1;t<=10;t++)partsOf(t).forEach(pp=>qd+=partStats(t,pp).done*QW(pp));q=qd;$('hGoL').textContent=`Tuần này: Test ${ct} · hạn ${fdate(dl(ct))}`;
+  let qd=0;for(let t=1;t<=10;t++)partsOf(t).forEach(pp=>qd+=partStats(t,pp).done*QW(pp));q=qd;renderJourney(pc,q,ct);
   let ex=0;for(let t=1;t<=10;t++)partsOf(t).forEach(pp=>{if(partStats(t,pp).best!=null)ex++});
   $('pgN').innerHTML=`<span><b>${q}</b> câu</span><i></i><span><b>${ex}</b> bài thi</span>`;
   const bars=PGM==='t'?Array.from({length:10},(_,i)=>({v:testPct(i+1),l:'T'+(i+1),t:i+1,cur:i+1===ct}))
@@ -1584,7 +1612,7 @@ function route(){stopExam();stopRC();RCV=null;try{speechSynthesis.cancel()}catch
   if(m){const t=+m[1];if(t<1||t>10){home();return}if(isRC(m[2])){if(!RC_READY.has(t)){home();return}selT=t;if(m[3]==='-exam')openRCExam(t,m[2]);else openRC(t,m[2],0);scrollTo({top:0});return}selT=t;P.tab=0;if(m[3]==='-exam')openExam(t,m[2]);else if(m[3]==='-show')openShow(t,m[2]);else openPractice(t,m[2],0);scrollTo({top:0});return}
   home()}
 function home(){show('home');document.body.classList.add('onhome');drawMap();renderStation();renderKPI();document.querySelector('[data-bn=gv]').classList.toggle('hide',!OWNER)}
-$('hGo').onclick=()=>pick(curT());
+$('hGo').onclick=goNext;$('hGoL').onclick=goNext;$('hGoL').style.cursor='pointer';
 syncTog();profChip();$('profBtn').onclick=()=>askProfile(()=>{if(!$('home').classList.contains('hide')){renderStation();renderHero()}});addEventListener('hashchange',route);route();
 $('instBtn').onclick=async()=>{if(window.__bip){window.__bip.prompt();try{await window.__bip.userChoice}catch(e){}window.__bip=null}else window.open('huong-dan.html#cai-app','_blank')};if(matchMedia('(display-mode: standalone)').matches)$('instBtn').classList.add('hide');
 }
