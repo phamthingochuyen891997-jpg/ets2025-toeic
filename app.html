@@ -653,7 +653,7 @@ body.gated{overflow:hidden}
 .autot.on::after{animation:autoBar var(--d,1600ms) linear forwards}
 @keyframes autoBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .autot button{border:0;border-radius:10px;padding:6px 10px;font-weight:700;background:#fff;color:#2e7d4f}.autot .lnk{background:transparent;color:#e6ffee;text-decoration:underline;font-weight:600}
-@media(max-width:760px){.stk{padding:8px 10px}.sd{width:28px;height:34px}.stl{min-width:0}}
+@media(max-width:760px){.stk{padding:10px;flex-direction:column;align-items:stretch;gap:8px}.stl{min-width:0;width:100%}.stl span{flex:1}.sdots{width:100%;justify-content:space-between}.sd{flex:1;width:auto;max-width:40px;height:36px}}
 </style>
 <script>
 window.ETS_GH=true;
