@@ -101,8 +101,9 @@ async function check(fresh){
   }
   try{const s=await F.getDoc(F.doc(db,"ets_secret","key"));code=s.exists()?s.data().code:null}catch(e){code=null}
   if(!code){deniedView(mail,teacher?"Chưa cài mã giải mã. Cô mở trang quản lý học viên → Cài đặt khóa học → dán mã.":"Lộ trình chưa được mở. Em thử lại sau ít phút.");return}
-  const raw=await derive(code);const key=await imp(raw);
-  if(await dec(key,CHECK).catch(()=>"")!=="ets-ok"){deniedView(mail,"Tài liệu đang được cô cập nhật. Em thử lại sau ít phút.");return}
+  let raw=null,key=null;{const cands=[String(code).trim(),...String(code).split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&x.length<=64&&!/\s/.test(x))];
+  for(const c of [...new Set(cands)]){try{const r=await derive(c);const k=await imp(r);if(await dec(k,CHECK).catch(()=>"")==="ets-ok"){raw=r;key=k;break}}catch(e){}}}
+  if(!key){deniedView(mail,teacher?"Mã giải mã chưa đúng. Cô vào Firebase → ets_secret → key, sửa ô code chỉ còn đúng dòng mã.":"Tài liệu đang được cô cập nhật. Em thử lại sau ít phút.");return}
   const name=(info&&info.name)||u.displayName||mail;
   st.set("etsg",JSON.stringify({k:btoa(String.fromCharCode(...raw)),n:name,e:mail,t:teacher?1:0,ts:Date.now()}));
   if(fresh){box().innerHTML=`${LOGO}<div class="ok" style="margin-top:14px">✓</div><h1>Đăng nhập thành công</h1><div class="who">${esc(mail)}</div><p>Đang vào lộ trình của em…</p>`;await new Promise(r=>setTimeout(r,1100))}

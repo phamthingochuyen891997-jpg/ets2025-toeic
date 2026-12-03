@@ -96,7 +96,7 @@ onAuthStateChanged(auth,async u=>{
   load().then(loadProg); keyState(); loadTch();
 });
 async function keyState(){ try{ const s=await getDoc(doc(db,"ets_secret","key")); $("keyState").innerHTML=s.exists()?"✅ Mã giải mã đã được cài – khóa học đang hoạt động.":"⚠️ Chưa cài mã giải mã – học viên chưa mở được tài liệu."; }catch(e){ $("keyState").textContent="Không đọc được cài đặt ("+e.code+")."; } }
-$("kb").onclick=async()=>{ const c=$("kc").value.trim(); if(c.length<12) return msg("km","Mã quá ngắn.");
+$("kb").onclick=async()=>{ let c=$("kc").value.trim(); if(/\s/.test(c)){ const L=c.split(/\s+/).filter(x=>x.length>=12&&x.length<=64&&/^[A-Za-z0-9_\-+=\/]+$/.test(x)); if(L.length) c=L[0]; } if(c.length<12) return msg("km","Mã quá ngắn.");
   try{ await setDoc(doc(db,"ets_secret","key"),{code:c,updatedAt:serverTimestamp()}); $("kc").value=""; msg("km","Đã lưu.",1); keyState(); }catch(e){ msg("km","Lỗi: "+e.code); } };
 async function load(){
   try{ const s=await getDocs(collection(db,"ets_students")); rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.addedAt?.toMillis?.()||0)-(a.addedAt?.toMillis?.()||0)); render(); }
