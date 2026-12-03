@@ -621,6 +621,19 @@ body.gated{overflow:hidden}
 .gate-save{margin-top:10px;background:var(--okbg);color:var(--ok);border-radius:12px;padding:8px 12px}
 .gate-ok{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:34px;font-weight:900}
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--dk);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:120;transition:.3s;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* mobile: header gọn 1 dòng, thanh số câu cuộn ngang */
+@media(max-width:760px){
+ .top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 10px;gap:6px}
+ .top::-webkit-scrollbar{display:none}
+ .top>*{flex:none}.top>b{font-size:15px}.top .sp{display:none}
+ .top .btn,.top .tog,.top .acct{min-height:36px;font-size:13px;padding:4px 10px;white-space:nowrap}
+ #pracIn .chips,#pracIn .yb-groups{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;scroll-snap-type:x proximity}
+ #pracIn .chips::-webkit-scrollbar,#pracIn .yb-groups::-webkit-scrollbar{display:none}
+ #pracIn .chips>*,#pracIn .yb-groups>*{flex:none;scroll-snap-align:center}
+ .wm{opacity:.16}
+}
+@media(hover:none){.kbh{display:none}}
 </style>
 <script>
 window.ETS_GH=true;
@@ -633,12 +646,14 @@ async function dec(pack){const [iv,ct]=pack.split('.');const k=await keyP;return
 window.efetch=async p=>{const r=await fetch(p.replace(/\.json$/,'.enc'));if(!r.ok)throw new Error('load '+p);const txt=(await r.text()).trim();const j=JSON.parse(await dec(txt));return {ok:true,json:async()=>j}};
 const CFG={apiKey:"AIzaSyACo9wh9u1VZdBKh3cNVfdO7L3qZ_aOIsI",authDomain:"my-english-workspace-cf8d7.firebaseapp.com",projectId:"my-english-workspace-cf8d7",storageBucket:"my-english-workspace-cf8d7.firebasestorage.app",messagingSenderId:"989721870907",appId:"1:989721870907:web:e25d3c69a8e682d399d21e"};const G='https://www.gstatic.com/firebasejs/10.12.2/';
 let fbp=null;function fb(){if(fbp)return fbp;fbp=(async()=>{const [A,U,F]=await Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]);const app=A.getApps().length?A.getApp():A.initializeApp(CFG);const auth=U.getAuth(app);await auth.authStateReady();const u=auth.currentUser;if(!u)throw new Error('noauth');return {db:F.getFirestore(app),F,u,email:(u.email||'').toLowerCase()}})();fbp.catch(()=>{fbp=null});return fbp}
+const NA=v=>Array.isArray(v)?v.map(x=>Array.isArray(x)?{__a:NA(x)}:NA(x)):(v&&typeof v==='object'&&!(v instanceof Date)&&!v.toMillis)?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,NA(x)])):v;
+const UA=v=>Array.isArray(v)?v.map(UA):(v&&typeof v==='object'&&!v.toMillis)?(('__a' in v&&Object.keys(v).length===1)?UA(v.__a):Object.fromEntries(Object.entries(v).map(([k,x])=>[k,UA(x)]))):v;
 const MAP=p=>{const i=p.indexOf('/');const c=p.slice(0,i),id=p.slice(i+1);return c==='prog'?['ets_progress',id]:c==='results'?['ets_results',id]:c==='config'?['ets_config',id]:null};
 const db={doc:p=>({
-  get:async()=>{if(p==='config/gate')return {exists:true,id:'gate',data:()=>({on:false})};const m=MAP(p);if(!m)return {exists:false,data:()=>undefined};const c=await fb();const x=await c.F.getDoc(c.F.doc(c.db,m[0],m[1]));return {exists:x.exists(),id:x.id,data:()=>x.data()}},
-  set:async v=>{const m=MAP(p);if(!m)throw new Error('unsupported');const c=await fb();const o=JSON.parse(JSON.stringify(v));if(m[0]!=='ets_config')o.email=c.email;o.updatedAt=c.F.serverTimestamp();await c.F.setDoc(c.F.doc(c.db,m[0],m[1]),o)},
+  get:async()=>{if(p==='config/gate')return {exists:true,id:'gate',data:()=>({on:false})};const m=MAP(p);if(!m)return {exists:false,data:()=>undefined};const c=await fb();const x=await c.F.getDoc(c.F.doc(c.db,m[0],m[1]));return {exists:x.exists(),id:x.id,data:()=>UA(x.data())}},
+  set:async v=>{const m=MAP(p);if(!m)throw new Error('unsupported');const c=await fb();const o=NA(JSON.parse(JSON.stringify(v)));if(m[0]!=='ets_config')o.email=c.email;o.updatedAt=c.F.serverTimestamp();await c.F.setDoc(c.F.doc(c.db,m[0],m[1]),o)},
   delete:async()=>{}}),
-  collection:n=>({limit:()=>({get:async()=>{const c=await fb();const q=await c.F.getDocs(c.F.collection(c.db,n==='results'?'ets_results':'ets_'+n));return {size:q.size,docs:q.docs.map(d=>({id:d.id,data:()=>d.data()}))}}})})};
+  collection:n=>({limit:()=>({get:async()=>{const c=await fb();const q=await c.F.getDocs(c.F.collection(c.db,n==='results'?'ets_results':'ets_'+n));return {size:q.size,docs:q.docs.map(d=>({id:d.id,data:()=>UA(d.data())}))}}})})};
 let names=null;
 const user={isOwner:async()=>!!g.t,canEdit:async()=>!!g.t,id:async()=>g.e,me:async()=>({id:g.e,name:g.n||'',email:g.e}),
   profiles:async ids=>{if(!names){names={};try{const c=await fb();for(const col of ['ets_students','t500_students']){try{const q=await c.F.getDocs(c.F.collection(c.db,col));q.docs.forEach(d=>{if(!names[d.id])names[d.id]=(d.data()||{}).name||''})}catch(e){}}}catch(e){}}const o={};ids.forEach(i=>o[i]={id:i,name:names[i]||'',email:i});return o}};
@@ -1456,7 +1471,7 @@ function renderRC(){const V=RCV;if(!V)return;const {t,p,d}=V;const s=ens(st(t,p)
      <p class="rc-s">${blankHTML(q.s)}</p>${optsHTML(q,sel,ck,false,false,s.el[q.q])}${!ck&&!tr&&sel?cfHTML(s.cf[q.q],q.q):''}${hintHTML(p,s,q)}
      <div class="navrow"><button class="btn" id="rcPrev" ${V.i?'':'disabled'}>← Câu trước</button><span style="flex:1"></span>${ck?'':`<button class="btn pri" id="rcCk" ${rdy(s,q)?'':'disabled'}>Kiểm tra</button>`}<button class="btn" id="rcNext" ${V.i<list.length-1?'':'disabled'}>Câu sau →</button></div>
      ${ck?resHTML(s,q,ex,true)+(ex?'<p class="note">Đang bật “Ẩn đáp án” – tắt để xem giải thích.</p>':`<div class="rc-exp"><p><b>Giải thích:</b> ${esc(q.ex)}</p><p class="rc-vi"><b>Dịch:</b> ${esc(q.vi)}</p>${vocHTML2(q.w)}<button class="btn ghost" id="rcRe">↺ Làm lại câu này</button></div>`):''}
-    </div><p class="note" style="margin-top:10px">⌨️ A–D chọn đáp án · 1 = Chắc chắn, 2 = Đoán · Enter kiểm tra · ← → chuyển câu. Sai thì được thử lại 2 lần với gợi ý.</p>`;
+    </div><p class="note kbh" style="margin-top:10px">⌨️ A–D chọn đáp án · 1 = Chắc chắn, 2 = Đoán · Enter kiểm tra · ← → chuyển câu. Sai thì được thử lại 2 lần với gợi ý.</p>`;
     $('rcF').onchange=e=>{V.f=e.target.value;V.i=0;renderRC()};
     box.querySelectorAll('.chip[data-i]').forEach(b=>b.onclick=()=>{V.i=+b.dataset.i;renderRC()});
     box.querySelectorAll('.rc-o').forEach(b=>b.onclick=()=>{s.a[q.q]=b.dataset.l;save();renderRC()});
@@ -1614,6 +1629,9 @@ function route(){stopExam();stopRC();RCV=null;try{speechSynthesis.cancel()}catch
   if(m){const t=+m[1];if(t<1||t>10){home();return}if(isRC(m[2])){if(!RC_READY.has(t)){home();return}selT=t;if(m[3]==='-exam')openRCExam(t,m[2]);else openRC(t,m[2],0);scrollTo({top:0});return}selT=t;P.tab=0;if(m[3]==='-exam')openExam(t,m[2]);else if(m[3]==='-show')openShow(t,m[2]);else openPractice(t,m[2],0);scrollTo({top:0});return}
   home()}
 function home(){show('home');document.body.classList.add('onhome');drawMap();renderStation();renderKPI();document.querySelector('[data-bn=gv]').classList.toggle('hide',!OWNER)}
+
+/* giữ câu đang làm luôn hiện trong thanh số câu (điện thoại) */
+new MutationObserver(()=>{if(innerWidth>760)return;document.querySelectorAll('#pracIn .chips,#pracIn .yb-groups').forEach(c=>{const a=c.querySelector('.cur,.active');if(a)c.scrollLeft+=a.getBoundingClientRect().left-c.getBoundingClientRect().left-c.clientWidth/2+a.clientWidth/2})}).observe(document.getElementById('pracIn'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 $('hGo').onclick=goNext;$('hGoL').onclick=goNext;$('hGoL').style.cursor='pointer';
 syncTog();profChip();$('profBtn').onclick=()=>askProfile(()=>{if(!$('home').classList.contains('hide')){renderStation();renderHero()}});addEventListener('hashchange',route);route();
 $('instBtn').onclick=async()=>{if(window.__bip){window.__bip.prompt();try{await window.__bip.userChoice}catch(e){}window.__bip=null}else window.open('huong-dan.html#cai-app','_blank')};if(matchMedia('(display-mode: standalone)').matches)$('instBtn').classList.add('hide');
